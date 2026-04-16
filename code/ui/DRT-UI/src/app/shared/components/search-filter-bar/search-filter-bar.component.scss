@@ -1,0 +1,35 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.search-filter-bar {
+  @include flex-start;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+  margin-bottom: $spacing-lg;
+  
+  .search-container {
+    flex: 1;
+    min-width: 250px;
+    
+    .search-field {
+      width: 100%;
+    }
+  }
+  
+  .filter-container {
+    min-width: 200px;
+    
+    .filter-field {
+      width: 100%;
+    }
+  }
+  
+  @include respond-to('xs') {
+    flex-direction: column;
+    
+    .search-container,
+    .filter-container {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,1041 @@
+openapi: 3.0.3
+info:
+  title: core_ask API
+  version: 1.0.0
+  description: Generated from LLD batch in pipeline project_k - Employee Self-Service Portal API
+  contact:
+    name: API Support
+    email: api-support@company.com
+servers:
+  - url: https://api.company.com
+    description: Production server
+  - url: https://api-staging.company.com
+    description: Staging server
+tags:
+  - name: Core Ask
+    description: Core Ask submission and management operations
+  - name: Ask Management
+    description: Ask tracking and status operations
+  - name: Approvals
+    description: Ask approval workflow operations
+paths:
+  /api/v1/asks:
+    post:
+      tags:
+        - Core Ask
+      summary: Create a new ask
+      description: Allows employees to submit various types of requests (leave, reimbursement, IT support, etc.)
+      operationId: ES001_CreateAsk_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAskRequest'
+      responses:
+        '201':
+          description: Ask created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateAskResponse'
+        '400':
+          description: Bad request - validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+    get:
+      tags:
+        - Ask Management
+      summary: Get all asks for employee
+      description: Retrieves all asks submitted by the authenticated employee
+      operationId: ES002_GetMyAsks_get
+      parameters:
+        - name: status
+          in: query
+          description: Filter by ask status
+          required: false
+          schema:
+            type: string
+            enum: [Draft, Submitted, InProgress, Approved, Rejected, Closed]
+        - name: askTypeId
+          in: query
+          description: Filter by ask type
+          required: false
+          schema:
+            type: integer
+        - name: page
+          in: query
+          description: Page number for pagination
+          required: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: pageSize
+          in: query
+          description: Number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Asks retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAsksResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+  /api/v1/asks/{askId}:
+    get:
+      tags:
+        - Ask Management
+      summary: Get ask details by ID
+      description: Retrieves detailed information about a specific ask
+      operationId: ES002_GetAskById_get
+      parameters:
+        - name: askId
+          in: path
+          description: Unique identifier of the ask
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Ask details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskDetailsResponse'
+        '404':
+          description: Ask not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+    put:
+      tags:
+        - Ask Management
+      summary: Update an existing ask
+      description: Allows employees to update their submitted asks if status allows
+      operationId: ES002_UpdateAsk_put
+      parameters:
+        - name: askId
+          in: path
+          description: Unique identifier of the ask
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAskRequest'
+      responses:
+        '200':
+          description: Ask updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateAskResponse'
+        '400':
+          description: Bad request - validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Ask not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+    delete:
+      tags:
+        - Ask Management
+      summary: Cancel an ask
+      description: Allows employees to cancel their submitted asks if status allows
+      operationId: ES002_CancelAsk_delete
+      parameters:
+        - name: askId
+          in: path
+          description: Unique identifier of the ask
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Ask cancelled successfully
+        '404':
+          description: Ask not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '400':
+          description: Ask cannot be cancelled in current status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+  /api/v1/asks/draft:
+    post:
+      tags:
+        - Core Ask
+      summary: Save ask as draft
+      description: Saves partial ask data without validation for later completion
+      operationId: ES001_SaveDraft_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveDraftRequest'
+      responses:
+        '200':
+          description: Draft saved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveDraftResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+  /api/v1/asks/types:
+    get:
+      tags:
+        - Core Ask
+      summary: Get all ask types
+      description: Retrieves list of available ask types (leave, reimbursement, IT support, etc.)
+      operationId: ES001_GetAskTypes_get
+      responses:
+        '200':
+          description: Ask types retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAskTypesResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+  /api/v1/asks/attachments:
+    post:
+      tags:
+        - Core Ask
+      summary: Upload attachment
+      description: Uploads file attachment for an ask (max 5 files, 10MB each)
+      operationId: ES001_UploadAttachment_post
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: File to upload (pdf, doc, docx, jpg, png, xlsx)
+      responses:
+        '200':
+          description: Attachment uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadAttachmentResponse'
+        '400':
+          description: Bad request - invalid file
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: File size exceeds limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '415':
+          description: Unsupported file type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+  /api/v1/asks/{askId}/approve:
+    post:
+      tags:
+        - Approvals
+      summary: Approve an ask
+      description: Allows approvers to approve a submitted ask
+      operationId: ES0003_ApproveAsk_post
+      parameters:
+        - name: askId
+          in: path
+          description: Unique identifier of the ask
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveAskRequest'
+      responses:
+        '200':
+          description: Ask approved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApproveAskResponse'
+        '400':
+          description: Bad request - ask cannot be approved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Ask not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden - user not authorized to approve
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+  /api/v1/asks/{askId}/reject:
+    post:
+      tags:
+        - Approvals
+      summary: Reject an ask
+      description: Allows approvers to reject a submitted ask with reason
+      operationId: ES0003_RejectAsk_post
+      parameters:
+        - name: askId
+          in: path
+          description: Unique identifier of the ask
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectAskRequest'
+      responses:
+        '200':
+          description: Ask rejected successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RejectAskResponse'
+        '400':
+          description: Bad request - ask cannot be rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Ask not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden - user not authorized to reject
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+  /api/v1/approvals/pending:
+    get:
+      tags:
+        - Approvals
+      summary: Get pending approvals
+      description: Retrieves all asks pending approval for the authenticated approver
+      operationId: ES0003_GetPendingApprovals_get
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          required: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: pageSize
+          in: query
+          description: Number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Pending approvals retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetPendingApprovalsResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden - user not an approver
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+components:
+  schemas:
+    CreateAskRequest:
+      type: object
+      required:
+        - employeeId
+        - askTypeId
+        - subject
+        - description
+        - priority
+      properties:
+        employeeId:
+          type: string
+          description: Unique identifier of the employee
+          example: EMP001
+        askTypeId:
+          type: integer
+          description: Type of ask (1=Leave, 2=Reimbursement, 3=IT Support, etc.)
+          example: 1
+        subject:
+          type: string
+          minLength: 5
+          maxLength: 200
+          description: Brief subject of the ask
+          example: Annual Leave Request for December
+        description:
+          type: string
+          minLength: 10
+          maxLength: 2000
+          description: Detailed description of the ask
+          example: I would like to request annual leave from December 20-30 for family vacation
+        priority:
+          type: string
+          enum: [Low, Medium, High]
+          description: Priority level of the ask
+          example: Medium
+        attachmentIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 5
+          description: Array of attachment IDs (max 5)
+          example: ["550e8400-e29b-41d4-a716-446655440000"]
+        metadata:
+          type: object
+          additionalProperties: true
+          description: Additional metadata specific to ask type
+          example: {"leaveType": "Annual", "startDate": "2026-12-20", "endDate": "2026-12-30"}
+    CreateAskResponse:
+      type: object
+      properties:
+        askId:
+          type: string
+          format: uuid
+          description: Unique identifier of the created ask
+          example: 550e8400-e29b-41d4-a716-446655440000
+        askNumber:
+          type: string
+          description: Human-readable ask number
+          example: ASK-2026-000001
+        status:
+          type: string
+          description: Current status of the ask
+          example: Submitted
+        submittedAt:
+          type: string
+          format: date-time
+          description: Timestamp when ask was submitted
+          example: 2026-04-14T10:30:00Z
+        message:
+          type: string
+          description: Success message
+          example: Your ask has been submitted successfully
+    SaveDraftRequest:
+      type: object
+      properties:
+        draftId:
+          type: string
+          format: uuid
+          description: Existing draft ID (for updates)
+          example: 550e8400-e29b-41d4-a716-446655440000
+        employeeId:
+          type: string
+          description: Unique identifier of the employee
+          example: EMP001
+        askTypeId:
+          type: integer
+          description: Type of ask
+          example: 1
+        subject:
+          type: string
+          maxLength: 200
+          description: Brief subject of the ask
+          example: Annual Leave Request
+        description:
+          type: string
+          maxLength: 2000
+          description: Detailed description of the ask
+          example: Planning to take leave in December
+        priority:
+          type: string
+          enum: [Low, Medium, High]
+          description: Priority level of the ask
+          example: Medium
+        attachmentIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 5
+          description: Array of attachment IDs
+        metadata:
+          type: object
+          additionalProperties: true
+          description: Additional metadata
+    SaveDraftResponse:
+      type: object
+      properties:
+        draftId:
+          type: string
+          format: uuid
+          description: Unique identifier of the draft
+          example: 550e8400-e29b-41d4-a716-446655440000
+        savedAt:
+          type: string
+          format: date-time
+          description: Timestamp when draft was saved
+          example: 2026-04-14T10:30:00Z
+        message:
+          type: string
+          description: Success message
+          example: Draft saved successfully
+    GetAskTypesResponse:
+      type: object
+      properties:
+        askTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AskType'
+    AskType:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Unique identifier of ask type
+          example: 1
+        name:
+          type: string
+          description: Name of ask type
+          example: Leave Request
+        description:
+          type: string
+          description: Description of ask type
+          example: Request for various types of leave
+        isActive:
+          type: boolean
+          description: Whether ask type is currently active
+          example: true
+    UploadAttachmentResponse:
+      type: object
+      properties:
+        attachmentId:
+          type: string
+          format: uuid
+          description: Unique identifier of uploaded attachment
+          example: 550e8400-e29b-41d4-a716-446655440000
+        fileName:
+          type: string
+          description: Original filename
+          example: leave_approval.pdf
+        fileSize:
+          type: integer
+          description: File size in bytes
+          example: 1048576
+        uploadedAt:
+          type: string
+          format: date-time
+          description: Timestamp when file was uploaded
+          example: 2026-04-14T10:30:00Z
+    GetAsksResponse:
+      type: object
+      properties:
+        asks:
+          type: array
+          items:
+            $ref: '#/components/schemas/AskSummary'
+        totalCount:
+          type: integer
+          description: Total number of asks
+          example: 25
+        page:
+          type: integer
+          description: Current page number
+          example: 1
+        pageSize:
+          type: integer
+          description: Number of items per page
+          example: 10
+    AskSummary:
+      type: object
+      properties:
+        askId:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        askNumber:
+          type: string
+          example: ASK-2026-000001
+        askType:
+          type: string
+          example: Leave Request
+        subject:
+          type: string
+          example: Annual Leave Request for December
+        status:
+          type: string
+          example: Submitted
+        priority:
+          type: string
+          example: Medium
+        submittedAt:
+          type: string
+          format: date-time
+          example: 2026-04-14T10:30:00Z
+    AskDetailsResponse:
+      type: object
+      properties:
+        askId:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        askNumber:
+          type: string
+          example: ASK-2026-000001
+        employeeId:
+          type: string
+          example: EMP001
+        askTypeId:
+          type: integer
+          example: 1
+        askTypeName:
+          type: string
+          example: Leave Request
+        subject:
+          type: string
+          example: Annual Leave Request for December
+        description:
+          type: string
+          example: I would like to request annual leave from December 20-30
+        priority:
+          type: string
+          example: Medium
+        status:
+          type: string
+          example: Submitted
+        metadata:
+          type: object
+          additionalProperties: true
+        attachments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Attachment'
+        createdAt:
+          type: string
+          format: date-time
+          example: 2026-04-14T10:30:00Z
+        submittedAt:
+          type: string
+          format: date-time
+          example: 2026-04-14T10:30:00Z
+        updatedAt:
+          type: string
+          format: date-time
+          example: 2026-04-14T10:30:00Z
+    Attachment:
+      type: object
+      properties:
+        attachmentId:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        fileName:
+          type: string
+          example: leave_approval.pdf
+        fileSize:
+          type: integer
+          example: 1048576
+        fileType:
+          type: string
+          example: application/pdf
+        uploadedAt:
+          type: string
+          format: date-time
+          example: 2026-04-14T10:30:00Z
+    UpdateAskRequest:
+      type: object
+      properties:
+        subject:
+          type: string
+          minLength: 5
+          maxLength: 200
+          example: Updated Annual Leave Request
+        description:
+          type: string
+          minLength: 10
+          maxLength: 2000
+          example: Updated description with new dates
+        priority:
+          type: string
+          enum: [Low, Medium, High]
+          example: High
+        attachmentIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 5
+        metadata:
+          type: object
+          additionalProperties: true
+    UpdateAskResponse:
+      type: object
+      properties:
+        askId:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        updatedAt:
+          type: string
+          format: date-time
+          example: 2026-04-14T11:00:00Z
+        message:
+          type: string
+          example: Ask updated successfully
+    ApproveAskRequest:
+      type: object
+      required:
+        - approverId
+        - comments
+      properties:
+        approverId:
+          type: string
+          description: Unique identifier of the approver
+          example: MGR001
+        comments:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: Approval comments
+          example: Approved as per company policy
+    ApproveAskResponse:
+      type: object
+      properties:
+        askId:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        status:
+          type: string
+          example: Approved
+        approvedAt:
+          type: string
+          format: date-time
+          example: 2026-04-14T12:00:00Z
+        approvedBy:
+          type: string
+          example: MGR001
+        message:
+          type: string
+          example: Ask approved successfully
+    RejectAskRequest:
+      type: object
+      required:
+        - approverId
+        - reason
+      properties:
+        approverId:
+          type: string
+          description: Unique identifier of the approver
+          example: MGR001
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 500
+          description: Reason for rejection
+          example: Insufficient leave balance for requested period
+    RejectAskResponse:
+      type: object
+      properties:
+        askId:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        status:
+          type: string
+          example: Rejected
+        rejectedAt:
+          type: string
+          format: date-time
+          example: 2026-04-14T12:00:00Z
+        rejectedBy:
+          type: string
+          example: MGR001
+        message:
+          type: string
+          example: Ask rejected
+    GetPendingApprovalsResponse:
+      type: object
+      properties:
+        pendingApprovals:
+          type: array
+          items:
+            $ref: '#/components/schemas/PendingApproval'
+        totalCount:
+          type: integer
+          example: 15
+        page:
+          type: integer
+          example: 1
+        pageSize:
+          type: integer
+          example: 10
+    PendingApproval:
+      type: object
+      properties:
+        askId:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        askNumber:
+          type: string
+          example: ASK-2026-000001
+        employeeId:
+          type: string
+          example: EMP001
+        employeeName:
+          type: string
+          example: John Doe
+        askType:
+          type: string
+          example: Leave Request
+        subject:
+          type: string
+          example: Annual Leave Request
+        priority:
+          type: string
+          example: Medium
+        submittedAt:
+          type: string
+          format: date-time
+          example: 2026-04-14T10:30:00Z
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+          description: Timestamp when error occurred
+          example: 2026-04-14T10:30:00Z
+        traceId:
+          type: string
+          description: Unique trace ID for debugging
+          example: 550e8400-e29b-41d4-a716-446655440000
+        errorCode:
+          type: string
+          description: Application-specific error code
+          example: ASK_002
+        message:
+          type: string
+          description: Human-readable error message
+          example: Validation failed
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/ErrorDetail'
+    ErrorDetail:
+      type: object
+      properties:
+        field:
+          type: string
+          description: Field name that caused the error
+          example: subject
+        issue:
+          type: string
+          description: Description of the issue
+          example: Subject must be between 5 and 200 characters
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token-based authentication

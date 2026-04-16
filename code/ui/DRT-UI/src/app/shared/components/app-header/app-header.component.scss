@@ -1,0 +1,110 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  box-shadow: $shadow-md;
+  
+  .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+  }
+  
+  .header-left {
+    @include flex-start;
+    gap: $spacing-md;
+    
+    .menu-button {
+      @include respond-to('lg') {
+        display: none;
+      }
+    }
+    
+    .logo-link {
+      text-decoration: none;
+      color: inherit;
+      
+      .app-title {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $primary-contrast;
+      }
+    }
+  }
+  
+  .header-center {
+    flex: 1;
+    @include flex-center;
+    
+    .nav-links {
+      @include flex-start;
+      gap: $spacing-sm;
+      
+      @include respond-to('xs') {
+        display: none;
+      }
+      
+      a {
+        color: rgba($primary-contrast, 0.9);
+        font-weight: $font-weight-medium;
+        transition: all $transition-fast;
+        position: relative;
+        
+        &:hover {
+          color: $primary-contrast;
+          background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        &.active {
+          color: $primary-contrast;
+          
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 3px;
+            background-color: $accent-color;
+            border-radius: $border-radius-sm;
+          }
+        }
+      }
+    }
+  }
+  
+  .header-right {
+    @include flex-end;
+  }
+}
+
+// User menu styles
+::ng-deep .user-menu {
+  .user-info {
+    padding: $spacing-md;
+    cursor: default;
+    
+    .user-name {
+      font-weight: $font-weight-medium;
+      color: $gray-900;
+      margin-bottom: $spacing-xs;
+    }
+    
+    .user-email {
+      font-size: $font-size-sm;
+      color: $gray-600;
+    }
+  }
+  
+  button mat-icon {
+    margin-right: $spacing-sm;
+  }
+}

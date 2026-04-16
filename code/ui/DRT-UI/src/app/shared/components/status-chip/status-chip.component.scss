@@ -1,0 +1,68 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  
+  &.status-active {
+    background-color: rgba($status-active, 0.1);
+    color: darken($status-active, 10%);
+    border: 1px solid rgba($status-active, 0.3);
+  }
+  
+  &.status-inactive {
+    background-color: rgba($status-inactive, 0.1);
+    color: darken($status-inactive, 10%);
+    border: 1px solid rgba($status-inactive, 0.3);
+  }
+  
+  &.status-pending {
+    background-color: rgba($status-pending, 0.1);
+    color: darken($status-pending, 10%);
+    border: 1px solid rgba($status-pending, 0.3);
+  }
+  
+  &.status-approved {
+    background-color: rgba($status-approved, 0.1);
+    color: darken($status-approved, 10%);
+    border: 1px solid rgba($status-approved, 0.3);
+  }
+  
+  &.status-rejected {
+    background-color: rgba($status-rejected, 0.1);
+    color: darken($status-rejected, 10%);
+    border: 1px solid rgba($status-rejected, 0.3);
+  }
+  
+  &.status-success {
+    background-color: rgba($success-color, 0.1);
+    color: darken($success-color, 10%);
+    border: 1px solid rgba($success-color, 0.3);
+  }
+  
+  &.status-error {
+    background-color: rgba($error-color, 0.1);
+    color: darken($error-color, 10%);
+    border: 1px solid rgba($error-color, 0.3);
+  }
+  
+  &.status-warning {
+    background-color: rgba($warning-color, 0.1);
+    color: darken($warning-color, 10%);
+    border: 1px solid rgba($warning-color, 0.3);
+  }
+  
+  &.status-info {
+    background-color: rgba($info-color, 0.1);
+    color: darken($info-color, 10%);
+    border: 1px solid rgba($info-color, 0.3);
+  }
+}

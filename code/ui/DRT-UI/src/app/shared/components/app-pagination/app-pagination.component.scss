@@ -1,0 +1,7 @@
+@import '../../styles/variables';
+
+::ng-deep .mat-mdc-paginator {
+  background-color: transparent;
+  border-top: 1px solid $gray-300;
+  margin-top: $spacing-md;
+}

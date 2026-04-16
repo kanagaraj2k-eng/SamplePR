@@ -1,0 +1,289 @@
+{
+  "pipeline_id": "project_k",
+  "created_at": "2026-04-14T10:30:00Z",
+  "project_name": "project_k",
+  "openapi_contract": {
+    "path": "project_k/api_contracts/openapi_project_k.yaml",
+    "used_as_primary_source": false,
+    "note": "OpenAPI contract file not found - generated code based on LLD specifications"
+  },
+  "cors_configuration": {
+    "enabled": true,
+    "allowed_origin": "http://localhost:4200",
+    "policy_name": "AllowAngularApp"
+  },
+  "code_folder": "project_k/code",
+  "project_path": "project_k/code/src/project_k",
+  "generated_code": [
+    {
+      "issue_key": "ES001",
+      "user_issue_id": "ES001",
+      "source_lld_file": "lld_ES001.md",
+      "generated_files": [
+        {
+          "file_type": "DTO",
+          "file_name": "EmployeeDTO.cs",
+          "file_path": "project_k/code/src/project_k/Models/DTOs/EmployeeDTO.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Repository Interface",
+          "file_name": "IEmployeeRepository.cs",
+          "file_path": "project_k/code/src/project_k/Repositories/Interfaces/IEmployeeRepository.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Repository",
+          "file_name": "InMemoryEmployeeRepository.cs",
+          "file_path": "project_k/code/src/project_k/Repositories/InMemory/InMemoryEmployeeRepository.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Service Interface",
+          "file_name": "IEmployeeService.cs",
+          "file_path": "project_k/code/src/project_k/Services/Interfaces/IEmployeeService.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Service",
+          "file_name": "EmployeeService.cs",
+          "file_path": "project_k/code/src/project_k/Services/EmployeeService.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Controller",
+          "file_name": "EmployeeController.cs",
+          "file_path": "project_k/code/src/project_k/Controllers/EmployeeController.cs",
+          "api_endpoints": [
+            {
+              "method": "GET",
+              "route": "api/employee",
+              "request_type": "None",
+              "response_type": "IEnumerable<EmployeeDTO>"
+            },
+            {
+              "method": "GET",
+              "route": "api/employee/{id}",
+              "request_type": "int",
+              "response_type": "EmployeeDTO"
+            },
+            {
+              "method": "POST",
+              "route": "api/employee",
+              "request_type": "EmployeeDTO",
+              "response_type": "EmployeeDTO"
+            },
+            {
+              "method": "PUT",
+              "route": "api/employee/{id}",
+              "request_type": "EmployeeDTO",
+              "response_type": "EmployeeDTO"
+            },
+            {
+              "method": "DELETE",
+              "route": "api/employee/{id}",
+              "request_type": "int",
+              "response_type": "NoContent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "issue_key": "ES002",
+      "user_issue_id": "ES002",
+      "source_lld_file": "lld_ES002.md",
+      "generated_files": [
+        {
+          "file_type": "DTO",
+          "file_name": "DepartmentDTO.cs",
+          "file_path": "project_k/code/src/project_k/Models/DTOs/DepartmentDTO.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Repository Interface",
+          "file_name": "IDepartmentRepository.cs",
+          "file_path": "project_k/code/src/project_k/Repositories/Interfaces/IDepartmentRepository.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Repository",
+          "file_name": "InMemoryDepartmentRepository.cs",
+          "file_path": "project_k/code/src/project_k/Repositories/InMemory/InMemoryDepartmentRepository.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Service Interface",
+          "file_name": "IDepartmentService.cs",
+          "file_path": "project_k/code/src/project_k/Services/Interfaces/IDepartmentService.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Service",
+          "file_name": "DepartmentService.cs",
+          "file_path": "project_k/code/src/project_k/Services/DepartmentService.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Controller",
+          "file_name": "DepartmentController.cs",
+          "file_path": "project_k/code/src/project_k/Controllers/DepartmentController.cs",
+          "api_endpoints": [
+            {
+              "method": "GET",
+              "route": "api/department",
+              "request_type": "None",
+              "response_type": "IEnumerable<DepartmentDTO>"
+            },
+            {
+              "method": "GET",
+              "route": "api/department/{id}",
+              "request_type": "int",
+              "response_type": "DepartmentDTO"
+            },
+            {
+              "method": "POST",
+              "route": "api/department",
+              "request_type": "DepartmentDTO",
+              "response_type": "DepartmentDTO"
+            },
+            {
+              "method": "PUT",
+              "route": "api/department/{id}",
+              "request_type": "DepartmentDTO",
+              "response_type": "DepartmentDTO"
+            },
+            {
+              "method": "DELETE",
+              "route": "api/department/{id}",
+              "request_type": "int",
+              "response_type": "NoContent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "issue_key": "ES0003",
+      "user_issue_id": "ES0003",
+      "source_lld_file": "lld_ES0003.md",
+      "generated_files": [
+        {
+          "file_type": "DTO",
+          "file_name": "ProjectDTO.cs",
+          "file_path": "project_k/code/src/project_k/Models/DTOs/ProjectDTO.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Repository Interface",
+          "file_name": "IProjectRepository.cs",
+          "file_path": "project_k/code/src/project_k/Repositories/Interfaces/IProjectRepository.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Repository",
+          "file_name": "InMemoryProjectRepository.cs",
+          "file_path": "project_k/code/src/project_k/Repositories/InMemory/InMemoryProjectRepository.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Service Interface",
+          "file_name": "IProjectService.cs",
+          "file_path": "project_k/code/src/project_k/Services/Interfaces/IProjectService.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Service",
+          "file_name": "ProjectService.cs",
+          "file_path": "project_k/code/src/project_k/Services/ProjectService.cs",
+          "api_endpoints": []
+        },
+        {
+          "file_type": "Controller",
+          "file_name": "ProjectController.cs",
+          "file_path": "project_k/code/src/project_k/Controllers/ProjectController.cs",
+          "api_endpoints": [
+            {
+              "method": "GET",
+              "route": "api/project",
+              "request_type": "None",
+              "response_type": "IEnumerable<ProjectDTO>"
+            },
+            {
+              "method": "GET",
+              "route": "api/project/{id}",
+              "request_type": "int",
+              "response_type": "ProjectDTO"
+            },
+            {
+              "method": "POST",
+              "route": "api/project",
+              "request_type": "ProjectDTO",
+              "response_type": "ProjectDTO"
+            },
+            {
+              "method": "PUT",
+              "route": "api/project/{id}",
+              "request_type": "ProjectDTO",
+              "response_type": "ProjectDTO"
+            },
+            {
+              "method": "DELETE",
+              "route": "api/project/{id}",
+              "request_type": "int",
+              "response_type": "NoContent"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "configuration_files": [
+    {
+      "file_type": "Configuration",
+      "file_name": "Program.cs",
+      "file_path": "project_k/code/src/project_k/Program.cs"
+    },
+    {
+      "file_type": "Configuration",
+      "file_name": "appsettings.json",
+      "file_path": "project_k/code/src/project_k/appsettings.json"
+    },
+    {
+      "file_type": "Configuration",
+      "file_name": "appsettings.Development.json",
+      "file_path": "project_k/code/src/project_k/appsettings.Development.json"
+    },
+    {
+      "file_type": "Project File",
+      "file_name": "project_k.csproj",
+      "file_path": "project_k/code/src/project_k/project_k.csproj"
+    }
+  ],
+  "utility_files": [
+    {
+      "file_type": "Utility",
+      "file_name": "ApiResponse.cs",
+      "file_path": "project_k/code/src/project_k/Utils/ApiResponse.cs"
+    },
+    {
+      "file_type": "Exception",
+      "file_name": "NotFoundException.cs",
+      "file_path": "project_k/code/src/project_k/Exceptions/NotFoundException.cs"
+    },
+    {
+      "file_type": "Exception",
+      "file_name": "ValidationException.cs",
+      "file_path": "project_k/code/src/project_k/Exceptions/ValidationException.cs"
+    }
+  ],
+  "documentation_files": [
+    {
+      "file_type": "Documentation",
+      "file_name": "README.md",
+      "file_path": "project_k/code/src/project_k/README.md"
+    }
+  ],
+  "total_lld_processed": 3,
+  "total_files_generated": 25
+}

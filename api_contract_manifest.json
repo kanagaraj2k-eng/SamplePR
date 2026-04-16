@@ -1,0 +1,24 @@
+{
+  "pipeline_id": "project_k",
+  "microservice_name": "core_ask",
+  "created_at": "2026-04-14T10:30:00Z",
+  "api_contracts_folder": "project_k/api_contracts",
+  "swagger_file": "openapi_core_ask.yaml",
+  "swagger_file_path": "project_k/api_contracts/openapi_core_ask.yaml",
+  "lld_inputs": [
+    {
+      "user_issue_id": "ES001",
+      "source_lld_file": "lld_ES001.md"
+    },
+    {
+      "user_issue_id": "ES002",
+      "source_lld_file": "lld_ES002.md"
+    },
+    {
+      "user_issue_id": "ES0003",
+      "source_lld_file": "lld_ES0003.md"
+    }
+  ],
+  "total_lld_processed": 3,
+  "total_endpoints": 11
+}
