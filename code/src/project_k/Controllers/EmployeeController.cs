@@ -30,11 +30,12 @@ namespace project_k.Controllers
             try
             {
                 var employees = await _employeeService.GetAllEmployeesAsync();
-                return Ok(employees);
+                return Ok();
             }
             catch (Exception ex)
             {
                 return StatusCode(500, new { message = "An error occurred while retrieving employees", error = ex.Message });
+				throw;
             }
         }
 
@@ -57,14 +58,15 @@ namespace project_k.Controllers
 
                 return Ok(employee);
             }
+			 catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred while retrieving the employee", error = ex.Message });
+            }
             catch (ArgumentException ex)
             {
                 return BadRequest(new { message = ex.Message });
             }
-            catch (Exception ex)
-            {
-                return StatusCode(500, new { message = "An error occurred while retrieving the employee", error = ex.Message });
-            }
+           
         }
 
         /// <summary>
@@ -80,6 +82,8 @@ namespace project_k.Controllers
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+			
+			return;
 
             try
             {
