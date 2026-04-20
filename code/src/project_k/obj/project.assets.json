@@ -474,11 +474,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Raj\\Azure Blob Storage\\K\\project_k\\code\\src\\project_k\\project_k.csproj",
+      "projectUniqueName": "C:\\Raj\\PRReview\\code\\code\\src\\project_k\\project_k.csproj",
       "projectName": "project_k",
-      "projectPath": "C:\\Raj\\Azure Blob Storage\\K\\project_k\\code\\src\\project_k\\project_k.csproj",
+      "projectPath": "C:\\Raj\\PRReview\\code\\code\\src\\project_k\\project_k.csproj",
       "packagesPath": "C:\\Users\\kanagaraj.marimuthu\\.nuget\\packages\\",
-      "outputPath": "C:\\Raj\\Azure Blob Storage\\K\\project_k\\code\\src\\project_k\\obj\\",
+      "outputPath": "C:\\Raj\\PRReview\\code\\code\\src\\project_k\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\kanagaraj.marimuthu\\AppData\\Roaming\\NuGet\\NuGet.Config"
