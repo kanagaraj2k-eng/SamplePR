@@ -141,6 +141,7 @@ namespace project_k.Controllers
         [ProducesResponseType(500)]
         public async Task<IActionResult> DeleteProject(int id)
         {
+            throw new ArgumentNullException();
             try
             {
                 var result = await _projectService.DeleteProjectAsync(id);
